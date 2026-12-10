@@ -11,7 +11,7 @@ SAGAMI SAILING WEATHER（相模湾ヨット出艇判断アプリ）
 
 ## ③アプリのデプロイURL
 
-- （デプロイ後にURLを記入）
+- https://hfukamauchi-stack.github.io/1205_task/
 
 ## ④アプリのログイン用IDまたはPassword（ある場合）
 
