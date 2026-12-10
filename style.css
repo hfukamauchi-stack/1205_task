@@ -1,0 +1,534 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+:root {
+  --navy: #102a43;
+  --navy-light: #243f59;
+  --blue: #2b6f91;
+  --background: #f3f6f8;
+  --white: #ffffff;
+  --text: #172b3a;
+  --muted: #82909c;
+  --red: #d92d20;
+  --yellow: #eaaa08;
+  --green: #16a34a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+/* HEADER */
+
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo-mark {
+  width: 43px;
+  height: 43px;
+  background: white;
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.logo h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  letter-spacing: 1.5px;
+}
+
+.logo p {
+  font-size: 9px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+.header-right {
+  font-size: 11px;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #46d39a;
+  border-radius: 50%;
+}
+
+/* MAIN */
+
+.container {
+  width: min(1000px, 88%);
+  margin: 0 auto;
+}
+
+.intro {
+  padding: 65px 0 45px;
+}
+
+.eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.intro h2 {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.45;
+  margin: 13px 0;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.intro-text {
+  color: #71808c;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* SECTION */
+
+.map-section,
+.result-section,
+.criteria-section {
+  margin-bottom: 65px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-heading h3 {
+  font-size: 22px;
+  margin-top: 5px;
+  color: var(--navy);
+}
+
+.section-note,
+.update-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* MAP */
+
+#map {
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid #dce4e9;
+}
+
+.location-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.location-btn {
+  border: 1px solid #dce4e9;
+  background: white;
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+  color: var(--navy);
+}
+
+.location-btn:hover,
+.location-btn.active {
+  border-color: var(--blue);
+  background: #edf5f9;
+}
+
+.location-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  color: var(--blue);
+}
+
+.location-btn strong {
+  display: block;
+  font-size: 14px;
+}
+
+.location-btn small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: 20px;
+}
+
+/* RESULT CARD */
+
+.result-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  border: 1px solid #e0e7ec;
+  border-top: 5px solid var(--blue);
+  transition: 0.3s;
+}
+
+.result-card.status-red {
+  border-top-color: var(--red);
+}
+
+.result-card.status-yellow {
+  border-top-color: var(--yellow);
+}
+
+.result-card.status-green {
+  border-top-color: var(--green);
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-location {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.result-subtitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.status-label {
+  padding: 7px 14px;
+  background: #e9eef2;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.flag-area {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 40px 0;
+  border-bottom: 1px solid #e8edf0;
+}
+
+.flag-icon {
+  width: 105px;
+  height: 105px;
+  background: #edf1f4;
+  color: var(--navy);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.status-red .flag-icon {
+  background: #fff0ee;
+  color: var(--red);
+}
+
+.status-yellow .flag-icon {
+  background: #fff8e4;
+  color: #b7791f;
+}
+
+.status-green .flag-icon {
+  background: #eaf8ef;
+  color: var(--green);
+}
+
+.flag-caption {
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.flag-info h2 {
+  font-size: 29px;
+  margin: 5px 0;
+  color: var(--navy);
+}
+
+.flag-info p:last-child {
+  color: #71808c;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* WEATHER DATA */
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  padding: 28px 0;
+}
+
+.weather-item {
+  padding: 10px 0;
+}
+
+.weather-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.weather-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.weather-value strong {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 42px;
+  color: var(--navy);
+}
+
+.weather-value span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.station-value {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 12px;
+  color: var(--navy);
+}
+
+.data-footer {
+  border-top: 1px solid #e8edf0;
+  padding-top: 17px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* CRITERIA */
+
+.criteria-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.criteria-row {
+  background: white;
+  border: 1px solid #e0e7ec;
+  border-radius: 8px;
+  padding: 17px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.criteria-flag {
+  width: 65px;
+  text-align: center;
+  padding: 9px 5px;
+  border-radius: 5px;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.red .criteria-flag {
+  background: var(--red);
+}
+
+.yellow .criteria-flag {
+  background: var(--yellow);
+}
+
+.green .criteria-flag {
+  background: var(--green);
+}
+
+.criteria-row strong {
+  font-size: 15px;
+}
+
+.criteria-row p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* NOTICE */
+
+.notice {
+  background: #e8eef2;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 60px;
+}
+
+.notice strong {
+  color: var(--navy);
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.notice p {
+  font-size: 11px;
+  line-height: 2;
+  color: #647684;
+  margin-top: 9px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 28px;
+}
+
+footer p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+footer small {
+  font-size: 9px;
+  opacity: 0.6;
+  letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .header {
+    padding: 17px 5%;
+  }
+
+  .logo h1 {
+    font-size: 20px;
+  }
+
+  .header-right {
+    font-size: 8px;
+  }
+
+  .container {
+    width: 90%;
+  }
+
+  .intro {
+    padding: 45px 0 35px;
+  }
+
+  #map {
+    height: 300px;
+  }
+
+  .location-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .result-card {
+    padding: 20px;
+  }
+
+  .flag-area {
+    gap: 15px;
+    padding: 30px 0;
+  }
+
+  .flag-icon {
+    width: 75px;
+    height: 75px;
+    font-size: 26px;
+  }
+
+  .flag-info h2 {
+    font-size: 22px;
+  }
+
+  .flag-info p:last-child {
+    font-size: 11px;
+  }
+
+  .weather-grid {
+    gap: 10px;
+  }
+
+  .weather-value strong {
+    font-size: 34px;
+  }
+
+  .station-value {
+    font-size: 13px;
+  }
+
+  .data-footer {
+    gap: 10px;
+    font-size: 8px;
+  }
+
+  .section-heading h3 {
+    font-size: 19px;
+  }
+}

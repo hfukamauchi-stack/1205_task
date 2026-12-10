@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAGAMI SAILING WEATHER</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet 地図ライブラリ -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-mark">S</span>
+      <div>
+        <h1>SAGAMI SAILING</h1>
+        <p>SAILING CONDITION MONITOR</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <span class="live-dot"></span>
+      <span>JMA WEATHER DATA</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <p class="eyebrow">WEATHER MONITORING SYSTEM / SAGAMI BAY</p>
+      <h2>今日の海は、<br>出艇できるか。</h2>
+      <p class="intro-text">
+        相模湾の風況をリアルタイムで確認。
+        港を選択して、現在のコンディションをチェック。
+      </p>
+    </section>
+
+    <!-- 港選択 -->
+    <section class="map-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / LOCATION</p>
+          <h3>港を選択する</h3>
+        </div>
+        <span class="section-note">SAGAMI BAY, JAPAN</span>
+      </div>
+
+      <div id="map"></div>
+
+      <div class="location-buttons">
+        <button class="location-btn" data-port="hayama">
+          <span class="location-number">01</span>
+          <span>
+            <strong>葉山新港</strong>
+            <small>HAYAMA NEW PORT</small>
+          </span>
+          <span class="arrow">→</span>
+        </button>
+
+        <button class="location-btn" data-port="enoshima">
+          <span class="location-number">02</span>
+          <span>
+            <strong>江の島ヨットハーバー</strong>
+            <small>ENOSHIMA YACHT HARBOR</small>
+          </span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 判定結果 -->
+    <section class="result-section" id="result-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / CURRENT CONDITION</p>
+          <h3>現在の出艇判断</h3>
+        </div>
+        <span class="update-label" id="update-time">
+          DATA LOADING...
+        </span>
+      </div>
+
+      <div class="result-card" id="result-card">
+
+        <div class="result-top">
+          <div>
+            <p class="result-location" id="port-name">
+              港を選択してください
+            </p>
+            <p class="result-subtitle" id="port-en">
+              SELECT LOCATION
+            </p>
+          </div>
+
+          <span class="status-label" id="status-label">
+            WAITING
+          </span>
+        </div>
+
+        <div class="flag-area">
+          <div class="flag-icon" id="flag-icon">—</div>
+
+          <div class="flag-info">
+            <p class="flag-caption">SAILING STATUS</p>
+            <h2 id="status-title">港を選択</h2>
+            <p id="status-description">
+              地図または港のボタンをクリックしてください。
+            </p>
+          </div>
+        </div>
+
+        <div class="weather-grid">
+
+          <div class="weather-item">
+            <span class="weather-label">平均風速</span>
+            <div class="weather-value">
+              <strong id="wind-speed">--</strong>
+              <span>m/s</span>
+            </div>
+          </div>
+
+          <div class="weather-item">
+            <span class="weather-label">風向</span>
+            <div class="weather-value">
+              <strong id="wind-direction">--</strong>
+            </div>
+          </div>
+
+          <div class="weather-item">
+            <span class="weather-label">観測地点</span>
+            <div class="station-value" id="station-name">
+              --
+            </div>
+          </div>
+
+          <div class="weather-item">
+            <span class="weather-label">観測地点からの距離</span>
+            <div class="station-value" id="station-distance">
+              --
+            </div>
+          </div>
+
+        </div>
+
+        <div class="data-footer">
+          <span>DATA SOURCE : JAPAN METEOROLOGICAL AGENCY</span>
+          <span id="data-status">未取得</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 判定基準 -->
+    <section class="criteria-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / SAFETY STANDARD</p>
+          <h3>旗の判定基準</h3>
+        </div>
+      </div>
+
+      <div class="criteria-list">
+        <div class="criteria-row red">
+          <span class="criteria-flag">赤旗</span>
+          <div>
+            <strong>10 m/s 以上</strong>
+            <p>出艇不可の判定</p>
+          </div>
+        </div>
+
+        <div class="criteria-row yellow">
+          <span class="criteria-flag">黄旗</span>
+          <div>
+            <strong>8 m/s 以上 10 m/s 未満</strong>
+            <p>注意・慎重な判断が必要</p>
+          </div>
+        </div>
+
+        <div class="criteria-row green">
+          <span class="criteria-flag">緑旗</span>
+          <div>
+            <strong>8 m/s 未満</strong>
+            <p>風速基準上は通常</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>IMPORTANT NOTICE</strong>
+      <p>
+        本アプリは最寄りのアメダス観測所の風速を利用した
+        参考情報です。実際の港内・海上の風況とは異なる場合があります。
+        突風、波浪、雷、視程、潮流などは別途確認してください。
+        最終的な出艇判断は所属団体・港湾管理者の安全基準および
+        現地責任者の判断に従ってください。
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SAGAMI SAILING WEATHER</p>
+    <small>POWERED BY JMA AMEDAS DATA</small>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>
